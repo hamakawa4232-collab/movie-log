@@ -205,4 +205,1170 @@
 
     .square-banner.selected {
       border-color: var(--yellow-main);
-      background: linear-gradient(180deg, rgba(255, 212, 38, 0.18),
+      background: linear-gradient(180deg, rgba(255, 212, 38, 0.18), var(--bg-brown-elevated));
+      box-shadow: 0 0 0 1px rgba(255, 212, 38, 0.35);
+    }
+
+    .square-banner.plus-banner {
+      background: var(--yellow-main);
+      color: var(--bg-black);
+      border-color: var(--yellow-main);
+      font-weight: 900;
+    }
+
+    .plus-symbol {
+      font-size: 34px;
+      line-height: 1;
+      font-weight: 900;
+    }
+
+    .top-count-num {
+      font-size: 26px;
+      line-height: 1.1;
+      font-weight: 900;
+      color: var(--yellow-main);
+    }
+
+    .top-count-sub {
+      margin-top: 3px;
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-offwhite);
+    }
+
+    .year-banner-label {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-muted);
+      margin-bottom: 2px;
+    }
+
+    .year-banner-select {
+      width: 100%;
+      text-align: center;
+      background: transparent;
+      border: none;
+      color: var(--yellow-main);
+      font-size: 22px;
+      font-weight: 900;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .year-banner-select option {
+      background: var(--bg-brown-dark);
+      color: var(--text-white);
+      font-size: 15px;
+    }
+
+    .month-num {
+      width: 100%;
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--text-white);
+      line-height: 1.1;
+      padding-bottom: 5px;
+      border-bottom: 1px solid var(--brown-line);
+    }
+
+    .month-val {
+      width: 100%;
+      flex: 1;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      font-weight: 900;
+      color: var(--yellow-main);
+      line-height: 1;
+    }
+
+    .month-val.empty {
+      color: var(--text-muted);
+      font-size: 18px;
+      font-weight: 700;
+    }
+
+    .sub-strip-4 {
+      margin-top: 8px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+    }
+
+    .sub-pill-btn {
+      padding: 9px 6px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-brown-card);
+      border: 1px solid var(--brown-line);
+      color: var(--text-offwhite);
+      font-size: 12px;
+      font-weight: 800;
+      text-align: center;
+    }
+
+    .sub-pill-btn.active {
+      background: var(--yellow-main);
+      color: var(--bg-black);
+      border-color: var(--yellow-main);
+    }
+
+    .avg-strip {
+      margin-top: 8px;
+      padding: 8px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-brown-card);
+      border: 1px solid var(--brown-line);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-offwhite);
+    }
+
+    .avg-strip strong {
+      color: var(--yellow-main);
+      font-size: 14px;
+    }
+
+    /* リスト画面（スケッチ準拠） */
+    .list-top-filter {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .filter-box {
+      background: var(--bg-brown-card);
+      border: 1px solid var(--yellow-border);
+      border-radius: var(--radius-sm);
+      padding: 6px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .filter-box-label {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--yellow-main);
+    }
+
+    .filter-box select {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-white);
+      font-size: 13px;
+      font-weight: 800;
+      outline: none;
+    }
+
+    .filter-box select option {
+      background: var(--bg-brown-dark);
+      color: var(--text-white);
+    }
+
+    .list-helper-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+      padding: 0 2px;
+    }
+
+    .movie-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .entry-card {
+      background: var(--bg-brown-card);
+      border: 1.5px solid var(--brown-line);
+      border-radius: var(--radius-md);
+      padding: 12px 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: stretch;
+      gap: 10px;
+      transition: border-color 0.14s ease, background 0.14s ease;
+    }
+
+    .entry-card.pressing {
+      border-color: var(--yellow-main);
+      background: var(--bg-brown-elevated);
+    }
+
+    .entry-title-col {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 4px;
+    }
+
+    .entry-title {
+      margin: 0;
+      font-size: 19px;
+      line-height: 1.28;
+      font-weight: 800;
+      color: var(--text-white);
+      word-break: break-word;
+    }
+
+    .entry-memo {
+      margin: 0;
+      font-size: 12px;
+      color: var(--text-muted);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .entry-meta-col {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 6px;
+      flex-shrink: 0;
+      text-align: right;
+    }
+
+    .entry-score-big {
+      font-size: 21px;
+      line-height: 1.1;
+      font-weight: 900;
+      color: var(--yellow-main);
+    }
+
+    .entry-score-watching {
+      display: inline-block;
+      padding: 3px 8px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--yellow-border);
+      background: var(--yellow-soft);
+      color: var(--yellow-bright);
+      font-size: 15px;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .entry-date-small {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .empty-box {
+      background: var(--bg-brown-card);
+      border: 1px solid var(--brown-line);
+      border-radius: var(--radius-md);
+      padding: 20px 14px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    /* モーダル（追加・編集・削除・アカウント） */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      background: rgba(0, 0, 0, 0.76);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+    }
+
+    .modal-panel {
+      width: 100%;
+      max-width: 460px;
+      max-height: 90vh;
+      overflow-y: auto;
+      background: var(--bg-brown-dark);
+      border: 1.5px solid var(--yellow-border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--brown-line);
+    }
+
+    .modal-title {
+      margin: 0;
+      font-size: 16px;
+      font-weight: 800;
+      color: var(--yellow-main);
+    }
+
+    .close-x {
+      width: 30px;
+      height: 30px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-brown);
+      color: var(--text-white);
+      font-size: 16px;
+      font-weight: 800;
+    }
+
+    .field-block {
+      margin-bottom: 10px;
+    }
+
+    .field-label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--yellow-main);
+      margin-bottom: 4px;
+    }
+
+    .m-input, .m-select, .m-textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-input);
+      border: 1px solid var(--brown-line);
+      color: var(--text-white);
+      font-size: 14px;
+      outline: none;
+    }
+
+    .m-input:focus, .m-select:focus, .m-textarea:focus {
+      border-color: var(--yellow-main);
+    }
+
+    .m-textarea {
+      min-height: 68px;
+      resize: vertical;
+    }
+
+    .modal-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .btn-yellow {
+      flex: 1;
+      min-width: 110px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--yellow-main);
+      color: var(--bg-black);
+      font-size: 14px;
+      font-weight: 900;
+    }
+
+    .btn-brown {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: var(--bg-brown);
+      border: 1px solid var(--brown-line);
+      color: var(--text-white);
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .btn-danger {
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(255, 92, 92, 0.16);
+      border: 1px solid rgba(255, 92, 92, 0.55);
+      color: #ff9494;
+      font-size: 13px;
+      font-weight: 800;
+    }
+
+    .status-note {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-group">
+      <div class="brand-mark">ML</div>
+      <h1 class="brand-name">Movie Log</h1>
+    </div>
+
+    <div class="header-controls">
+      <button id="goTopBtn" class="view-switch-btn active" type="button">TOP</button>
+      <button id="goListBtn" class="view-switch-btn" type="button">リスト</button>
+      <button id="syncChip" class="sync-chip offline" type="button" title="アカウント設定">
+        <span class="sync-dot"></span>
+        <span id="syncText">ローカル</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="main-wrap">
+    <!-- TOP画面（正方形バナー 横4×5段構成） -->
+    <section id="topSection">
+      <!-- 1段目：対象年度の年間本数 / 年度選択（2マス分） / ＋アイコン -->
+      <div class="top-grid-4">
+        <button id="topScopeCountBtn" class="square-banner selected" type="button" title="タップで対象年度のALLリストを表示">
+          <div id="topScopeCount" class="top-count-num">0</div>
+          <div id="topScopeLabel" class="top-count-sub">年間本数</div>
+        </button>
+
+        <div class="square-banner span-2" title="対象年度を選択">
+          <div class="year-banner-label">対象年度</div>
+          <select id="topYearSelect" class="year-banner-select" aria-label="対象年度"></select>
+        </div>
+
+        <button id="topPlusBtn" class="square-banner plus-banner" type="button" aria-label="視聴履歴を追加">
+          <span class="plus-symbol">＋</span>
+        </button>
+      </div>
+
+      <!-- 2〜4段目：1月〜12月 正方形バナー（4列×3段） -->
+      <div id="monthGrid" class="top-grid-4" style="margin-top: 8px;"></div>
+
+      <!-- 5段目：上半期 / 下半期 / ALL / 高評価順 -->
+      <div class="sub-strip-4">
+        <button class="sub-pill-btn" data-period="first_half" type="button">上半期</button>
+        <button class="sub-pill-btn" data-period="second_half" type="button">下半期</button>
+        <button class="sub-pill-btn" data-period="ALL" type="button">ALL</button>
+        <button id="rankingToggleBtn" class="sub-pill-btn" type="button">高評価順</button>
+      </div>
+
+      <div class="avg-strip">
+        <span id="avgScopeText">対象期間の平均評価（視聴中除く）</span>
+        <strong id="avgScoreValue">—</strong>
+      </div>
+    </section>
+
+    <!-- リスト画面 -->
+    <section id="listSection" class="hidden">
+      <div class="list-top-filter">
+        <div class="filter-box">
+          <label class="filter-box-label" for="listYearSelect">登録年</label>
+          <select id="listYearSelect"></select>
+        </div>
+
+        <div class="filter-box">
+          <label class="filter-box-label" for="listMonthSelect">月</label>
+          <select id="listMonthSelect">
+            <option value="ALL">ALL</option>
+            <option value="first_half">上半期</option>
+            <option value="second_half">下半期</option>
+            <option value="1">1月</option>
+            <option value="2">2月</option>
+            <option value="3">3月</option>
+            <option value="4">4月</option>
+            <option value="5">5月</option>
+            <option value="6">6月</option>
+            <option value="7">7月</option>
+            <option value="8">8月</option>
+            <option value="9">9月</option>
+            <option value="10">10月</option>
+            <option value="11">11月</option>
+            <option value="12">12月</option>
+          </select>
+        </div>
+
+        <div class="filter-box">
+          <label class="filter-box-label" for="listOrderSelect">表示順</label>
+          <select id="listOrderSelect">
+            <option value="date">登録日</option>
+            <option value="score">高評価</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="list-helper-bar">
+        <span id="listSummaryText">0件</span>
+        <span>長押しで編集・消去</span>
+      </div>
+
+      <div id="entryListContainer" class="movie-stack"></div>
+    </section>
+  </main>
+
+  <!-- 視聴履歴 追加・編集モーダル -->
+  <div id="entryModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="entryModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="entryModalTitle" class="modal-title">視聴履歴を追加</h2>
+        <button id="closeEntryModal" class="close-x" type="button" aria-label="閉じる">✕</button>
+      </div>
+
+      <form id="entryForm">
+        <div class="field-block">
+          <label class="field-label" for="formTitle">作品タイトル</label>
+          <input id="formTitle" class="m-input" type="text" placeholder="例：オデッセイ" required />
+        </div>
+
+        <div class="field-block">
+          <label class="field-label" for="formRating">評価（最上段：視聴中 / 5.0〜0.1）</label>
+          <select id="formRating" class="m-select"></select>
+        </div>
+
+        <div class="field-block">
+          <label class="field-label" for="formDate">登録日</label>
+          <input id="formDate" class="m-input" type="date" required />
+        </div>
+
+        <div class="field-block">
+          <label class="field-label" for="formMemo">メモ（任意）</label>
+          <textarea id="formMemo" class="m-textarea" placeholder="感想や視聴メモなど"></textarea>
+        </div>
+
+        <div class="modal-btns">
+          <button type="submit" class="btn-yellow">保存する</button>
+          <button id="deleteEntryBtn" type="button" class="btn-danger hidden">消去する</button>
+          <button id="cancelEntryBtn" type="button" class="btn-brown">キャンセル</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- アカウント同期モーダル -->
+  <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
+    <div class="modal-panel">
+      <div class="modal-head">
+        <h2 id="authModalTitle" class="modal-title">クラウド同期（cinema-b0801）</h2>
+        <button id="closeAuthModal" class="close-x" type="button" aria-label="閉じる">✕</button>
+      </div>
+
+      <p id="authStatusLine" class="status-note">未ログイン（ローカル保存中）</p>
+
+      <div class="field-block" style="margin-top: 10px;">
+        <label class="field-label" for="authEmail">メールアドレス</label>
+        <input id="authEmail" class="m-input" type="email" placeholder="example@mail.com" />
+      </div>
+
+      <div class="field-block">
+        <label class="field-label" for="authPass">パスワード（6文字以上）</label>
+        <input id="authPass" class="m-input" type="password" placeholder="6文字以上" />
+      </div>
+
+      <div class="modal-btns">
+        <button id="loginSubmitBtn" class="btn-yellow" type="button">ログイン</button>
+        <button id="signupSubmitBtn" class="btn-brown" type="button">新規登録</button>
+        <button id="logoutSubmitBtn" class="btn-danger hidden" type="button">ログアウト</button>
+      </div>
+
+      <p id="authFeedback" class="status-note"></p>
+    </div>
+  </div>
+
+  <script type="module">
+    const STORAGE_KEY = "movie_log_v2_items";
+    const FIREBASE_CONFIG = {
+      apiKey: "AIzaSyAKJO-n4ztHpc1mp5rITyHylkgHkyoga1k",
+      authDomain: "cinema-b0801.firebaseapp.com",
+      projectId: "cinema-b0801",
+      storageBucket: "cinema-b0801.firebasestorage.app",
+      messagingSenderId: "374203127557",
+      appId: "1:374203127557:web:5e1f76231b6455518d896c",
+      measurementId: "G-VQ5QPW0JQ4"
+    };
+
+    const $ = (id) => document.getElementById(id);
+
+    const now = new Date();
+    const currentYear = now.getFullYear();
+    const currentMonth = now.getMonth() + 1;
+
+    let items = loadLocalItems();
+    let currentView = "top"; // "top" | "list"
+    let selectedYear = currentYear;
+    let selectedMonthScope = String(currentMonth); // "1".."12" | "first_half" | "second_half" | "ALL"
+    let listOrder = "date"; // "date" | "score"
+    let editingId = null;
+
+    let currentUser = null;
+    let dbInstance = null;
+    let fsMod = null;
+    let unsubSnap = null;
+    let longPressTimer = null;
+
+    // プルダウン評価選択肢：最上段「視聴中」＋ 5.0〜0.1（0.1刻み）
+    function populateRatingSelect() {
+      const sel = $("formRating");
+      sel.innerHTML = "";
+
+      const watchingOpt = document.createElement("option");
+      watchingOpt.value = "watching";
+      watchingOpt.textContent = "視聴中";
+      sel.appendChild(watchingOpt);
+
+      for (let tenths = 50; tenths >= 1; tenths--) {
+        const val = (tenths / 10).toFixed(1);
+        const opt = document.createElement("option");
+        opt.value = val;
+        opt.textContent = val;
+        sel.appendChild(opt);
+      }
+    }
+
+    function populateYearSelects() {
+      const yearsSet = new Set([currentYear - 1, currentYear, currentYear + 1]);
+      items.forEach((it) => {
+        const y = parseYear(it.date);
+        if (y) yearsSet.add(y);
+      });
+      const sortedYears = Array.from(yearsSet).sort((a, b) => b - a);
+      if (!sortedYears.includes(selectedYear)) {
+        selectedYear = currentYear;
+      }
+
+      $("topYearSelect").innerHTML = sortedYears
+        .map((y) => `<option value="${y}" ${y === selectedYear ? "selected" : ""}>${y}</option>`)
+        .join("");
+
+      $("listYearSelect").innerHTML =
+        `<option value="ALL" ${selectedYear === "ALL" ? "selected" : ""}>ALL</option>` +
+        sortedYears
+          .map((y) => `<option value="${y}" ${y === selectedYear ? "selected" : ""}>${y}年</option>`)
+          .join("");
+    }
+
+    function parseYear(dateStr) {
+      if (!dateStr) return null;
+      const m = String(dateStr).match(/^(\d{4})/);
+      return m ? Number(m[1]) : null;
+    }
+
+    function parseMonth(dateStr) {
+      if (!dateStr) return null;
+      const m = String(dateStr).match(/^\d{4}-(\d{2})/);
+      return m ? Number(m[1]) : null;
+    }
+
+    function formatDisplayDate(dateStr) {
+      if (!dateStr) return "";
+      const parts = String(dateStr).split("-");
+      if (parts.length === 3) {
+        return `${Number(parts[0])}/${Number(parts[1])}/${Number(parts[2])}`;
+      }
+      return String(dateStr);
+    }
+
+    // 「視聴中」は無得点・視聴本数に含めない
+    function isCountedWatched(item) {
+      if (!item) return false;
+      if (item.status === "watching" || item.score === null || item.score === undefined || item.score === "") {
+        return false;
+      }
+      const num = Number(item.score);
+      return !Number.isNaN(num) && num >= 0.1 && num <= 5.0;
+    }
+
+    function getScoreValue(item) {
+      return isCountedWatched(item) ? Math.round(Number(item.score) * 10) / 10 : null;
+    }
+
+    function matchesYearAndScope(item, yearVal, scopeVal) {
+      if (yearVal !== "ALL") {
+        if (parseYear(item.date) !== Number(yearVal)) return false;
+      }
+      const month = parseMonth(item.date);
+      if (scopeVal === "ALL") return true;
+      if (scopeVal === "first_half") return month >= 1 && month <= 6;
+      if (scopeVal === "second_half") return month >= 7 && month <= 12;
+      const targetM = Number(scopeVal);
+      return month === targetM;
+    }
+
+    function getScopeLabel(scopeVal) {
+      if (scopeVal === "ALL") return "ALL本数";
+      if (scopeVal === "first_half") return "上半期本数";
+      if (scopeVal === "second_half") return "下半期本数";
+      return `${Number(scopeVal)}月本数`;
+    }
+
+    function loadLocalItems() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLocalItems() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
+      } catch (e) {
+        console.warn("ローカル保存エラー:", e);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function renderTop() {
+      const yVal = selectedYear === "ALL" ? currentYear : Number(selectedYear);
+
+      // 1段目左：常に対象年度の年間総本数（視聴中は含めない）
+      const yearAllWatched = items.filter(
+        (it) => parseYear(it.date) === yVal && isCountedWatched(it)
+      );
+      $("topScopeCount").textContent = String(yearAllWatched.length);
+      $("topScopeLabel").textContent = "年間本数";
+
+      // 2〜4段目：1月〜12月 正方形バナー
+      const monthGrid = $("monthGrid");
+      const monthHtml = [];
+      for (let m = 1; m <= 12; m++) {
+        const count = items.filter(
+          (it) => parseYear(it.date) === yVal && parseMonth(it.date) === m && isCountedWatched(it)
+        ).length;
+        const isSelected = selectedMonthScope === String(m);
+        monthHtml.push(`
+          <button
+            type="button"
+            class="square-banner month-banner ${isSelected ? "selected" : ""}"
+            data-month="${m}"
+          >
+            <div class="month-num">${m}</div>
+            <div class="month-val ${count === 0 ? "empty" : ""}">${count === 0 ? "-" : count}</div>
+          </button>
+        `);
+      }
+      monthGrid.innerHTML = monthHtml.join("");
+
+      // 5段目サブボタンのアクティブ状態
+      document.querySelectorAll(".sub-pill-btn[data-period]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.period === selectedMonthScope);
+      });
+      $("rankingToggleBtn").classList.toggle("active", listOrder === "score" && currentView === "top");
+
+      // 平均評価（視聴中を除く）
+      const scopedAll = items.filter((it) => matchesYearAndScope(it, yVal, selectedMonthScope));
+      const scopedWatched = scopedAll.filter(isCountedWatched);
+      const scoredList = scopedWatched
+        .map(getScoreValue)
+        .filter((v) => v !== null);
+      const avgText = scoredList.length
+        ? (scoredList.reduce((a, b) => a + b, 0) / scoredList.length).toFixed(1)
+        : "—";
+      $("avgScoreValue").textContent = avgText;
+      $("avgScopeText").textContent = `${yVal}年 ${getScopeLabel(selectedMonthScope).replace("本数", "")} 平均（視聴中除く）`;
+    }
+
+    function renderList() {
+      const yearFilter = $("listYearSelect").value;
+      const monthFilter = $("listMonthSelect").value;
+      const orderFilter = $("listOrderSelect").value;
+
+      let filtered = items.filter((it) => matchesYearAndScope(it, yearFilter, monthFilter));
+
+      if (orderFilter === "score") {
+        filtered.sort((a, b) => {
+          const sa = getScoreValue(a);
+          const sb = getScoreValue(b);
+          if (sa === null && sb === null) {
+            return String(b.date || "").localeCompare(String(a.date || "")) || (b.updatedAt || 0) - (a.updatedAt || 0);
+          }
+          if (sa === null) return 1;
+          if (sb === null) return -1;
+          if (sb !== sa) return sb - sa;
+          return String(b.date || "").localeCompare(String(a.date || "")) || (b.updatedAt || 0) - (a.updatedAt || 0);
+        });
+      } else {
+        filtered.sort((a, b) => {
+          const dComp = String(b.date || "").localeCompare(String(a.date || ""));
+          if (dComp !== 0) return dComp;
+          return (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0);
+        });
+      }
+
+      const countedNum = filtered.filter(isCountedWatched).length;
+      $("listSummaryText").textContent = `表示 ${filtered.length}件（視聴完了 ${countedNum}本）`;
+
+      const container = $("entryListContainer");
+      if (!filtered.length) {
+        container.innerHTML = `<div class="empty-box">該当する視聴記録はありません。「＋」から追加できます。</div>`;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((it) => {
+          const scoreVal = getScoreValue(it);
+          const scoreBlock =
+            scoreVal !== null
+              ? `<div class="entry-score-big">★${scoreVal.toFixed(1)}</div>`
+              : `<div class="entry-score-watching">視聴中</div>`;
+
+          return `
+            <article class="entry-card" data-id="${escapeHtml(it.id)}">
+              <div class="entry-title-col">
+                <h2 class="entry-title">${escapeHtml(it.title)}</h2>
+                ${it.memo ? `<p class="entry-memo">${escapeHtml(it.memo)}</p>` : ""}
+              </div>
+              <div class="entry-meta-col">
+                ${scoreBlock}
+                <span class="entry-date-small">${escapeHtml(formatDisplayDate(it.date))}</span>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function switchView(nextView) {
+      currentView = nextView;
+      const isTop = nextView === "top";
+      $("topSection").classList.toggle("hidden", !isTop);
+      $("listSection").classList.toggle("hidden", isTop);
+      $("goTopBtn").classList.toggle("active", isTop);
+      $("goListBtn").classList.toggle("active", !isTop);
+
+      if (!isTop) {
+        $("listYearSelect").value = String(selectedYear);
+        $("listMonthSelect").value = selectedMonthScope;
+        $("listOrderSelect").value = listOrder;
+        renderList();
+      } else {
+        renderTop();
+      }
+    }
+
+    function openAddModal() {
+      editingId = null;
+      $("entryModalTitle").textContent = "視聴履歴を追加";
+      $("formTitle").value = "";
+      $("formRating").value = "watching";
+
+      const yNum = selectedYear === "ALL" ? currentYear : Number(selectedYear);
+      const mNum = /^\d+$/.test(selectedMonthScope) ? Number(selectedMonthScope) : currentMonth;
+      const defaultDate =
+        yNum === currentYear && mNum === currentMonth
+          ? now.toISOString().slice(0, 10)
+          : `${yNum}-${String(mNum).padStart(2, "0")}-01`;
+      $("formDate").value = defaultDate;
+      $("formMemo").value = "";
+      $("deleteEntryBtn").classList.add("hidden");
+      $("entryModal").classList.remove("hidden");
+      $("formTitle").focus();
+    }
+
+    function openEditModal(itemId) {
+      const target = items.find((it) => it.id === itemId);
+      if (!target) return;
+      editingId = target.id;
+      $("entryModalTitle").textContent = "視聴履歴を編集";
+      $("formTitle").value = target.title || "";
+      const sVal = getScoreValue(target);
+      $("formRating").value = sVal !== null ? sVal.toFixed(1) : "watching";
+      $("formDate").value = target.date || now.toISOString().slice(0, 10);
+      $("formMemo").value = target.memo || "";
+      $("deleteEntryBtn").classList.remove("hidden");
+      $("entryModal").classList.remove("hidden");
+    }
+
+    function closeEntryModal() {
+      $("entryModal").classList.add("hidden");
+      editingId = null;
+    }
+
+    async function persistItem(action, record) {
+      saveLocalItems();
+      populateYearSelects();
+      renderTop();
+      if (currentView === "list") {
+        renderList();
+      }
+
+      if (currentUser && dbInstance && fsMod) {
+        const { doc, setDoc, deleteDoc } = fsMod;
+        const docRef = doc(dbInstance, "users", currentUser.uid, "movies", record.id);
+        try {
+          if (action === "delete") {
+            await deleteDoc(docRef);
+          } else {
+            await setDoc(docRef, record, { merge: true });
+          }
+          setSyncChip("同期中", "");
+        } catch (err) {
+          console.error("Firestore同期エラー:", err);
+          setSyncChip("同期エラー", "err");
+        }
+      }
+    }
+
+    function setSyncChip(label, mode) {
+      $("syncText").textContent = label;
+      $("syncChip").className = `sync-chip ${mode || ""}`.trim();
+    }
+
+    // イベント登録
+    $("goTopBtn").addEventListener("click", () => switchView("top"));
+    $("goListBtn").addEventListener("click", () => switchView("list"));
+
+    $("topYearSelect").addEventListener("change", (e) => {
+      selectedYear = Number(e.target.value);
+      $("listYearSelect").value = String(selectedYear);
+      renderTop();
+    });
+
+    // 左上バナー：対象年度のALLリストを開く
+    $("topScopeCountBtn").addEventListener("click", () => {
+      selectedMonthScope = "ALL";
+      listOrder = "date";
+      switchView("list");
+    });
+
+    $("topPlusBtn").addEventListener("click", openAddModal);
+
+    $("monthGrid").addEventListener("click", (e) => {
+      const btn = e.target.closest(".month-banner");
+      if (!btn) return;
+      selectedMonthScope = String(btn.dataset.month);
+      listOrder = "date";
+      switchView("list");
+    });
+
+    document.querySelectorAll(".sub-pill-btn[data-period]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        selectedMonthScope = btn.dataset.period;
+        listOrder = "date";
+        switchView("list");
+      });
+    });
+
+    $("rankingToggleBtn").addEventListener("click", () => {
+      listOrder = "score";
+      switchView("list");
+    });
+
+    $("listYearSelect").addEventListener("change", (e) => {
+      if (e.target.value !== "ALL") {
+        selectedYear = Number(e.target.value);
+        $("topYearSelect").value = String(selectedYear);
+      }
+      renderList();
+    });
+
+    $("listMonthSelect").addEventListener("change", (e) => {
+      selectedMonthScope = e.target.value;
+      renderList();
+    });
+
+    $("listOrderSelect").addEventListener("change", (e) => {
+      listOrder = e.target.value;
+      renderList();
+    });
+
+    // リストの長押しで編集・消去
+    const listContainer = $("entryListContainer");
+
+    function startLongPress(card) {
+      clearTimeout(longPressTimer);
+      card.classList.add("pressing");
+      longPressTimer = setTimeout(() => {
+        card.classList.remove("pressing");
+        openEditModal(card.dataset.id);
+      }, 550);
+    }
+
+    function cancelLongPress(card) {
+      clearTimeout(longPressTimer);
+      if (card) card.classList.remove("pressing");
+    }
+
+    listContainer.addEventListener("pointerdown", (e) => {
+      const card = e.target.closest(".entry-card");
+      if (!card) return;
+      startLongPress(card);
+    });
+
+    listContainer.addEventListener("pointerup", (e) => {
+      cancelLongPress(e.target.closest(".entry-card"));
+    });
+
+    listContainer.addEventListener("pointerleave", (e) => {
+      cancelLongPress(e.target.closest(".entry-card"));
+    });
+
+    listContainer.addEventListener("pointercancel", (e) => {
+      cancelLongPress(e.target.closest(".entry-card"));
+    });
+
+    listContainer.addEventListener("contextmenu", (e) => {
+      const card = e.target.closest(".entry-card");
+      if (!card) return;
+      e.preventDefault();
+      clearTimeout(longPressTimer);
+      card.classList.remove("pressing");
+      openEditModal(card.dataset.id);
+    });
+
+    // 追加・編集フォーム送信
+    $("entryForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const title = $("formTitle").value.trim();
+      if (!title) return;
+
+      const rawRating = $("formRating").value;
+      const isWatching = rawRating === "watching" || rawRating === "";
+      const scoreNum = isWatching ? null : Math.round(Number(rawRating) * 10) / 10;
+
+      if (editingId) {
+        const existing = items.find((it) => it.id === editingId);
+        if (!existing) return;
+        existing.title = title;
+        existing.status = isWatching ? "watching" : "rated";
+        existing.score = scoreNum;
+        existing.date = $("formDate").value || now.toISOString().slice(0, 10);
+        existing.memo = $("formMemo").value.trim();
+        existing.updatedAt = Date.now();
+        closeEntryModal();
+        await persistItem("upsert", existing);
+      } else {
+        const newRecord = {
+          id: `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+          title,
+          status: isWatching ? "watching" : "rated",
+          score: scoreNum,
+          date: $("formDate").value || now.toISOString().slice(0, 10),
+          memo: $("formMemo").value.trim(),
+          updatedAt: Date.now()
+        };
+        items.unshift(newRecord);
+        closeEntryModal();
+        await persistItem("upsert", newRecord);
+      }
+    });
+
+    $("deleteEntryBtn").addEventListener("click", async () => {
+      if (!editingId) return;
+      const target = items.find((it) => it.id === editingId);
+      if (!target) return;
+      items = items.filter((it) => it.id !== editingId);
+      closeEntryModal();
+      await persistItem("delete", target);
+    });
+
+    $("closeEntryModal").addEventListener("click", closeEntryModal);
+    $("cancelEntryBtn").addEventListener("click", closeEntryModal);
+    $("entryModal").addEventListener("click", (e) => {
+      if (e.target === $("entryModal")) closeEntryModal();
+    });
+
+    // アカウント同期モーダル
+    $("syncChip").addEventListener("click", () => {
+      $("authModal").classList.remove("hidden");
+    });
+    $("closeAuthModal").addEventListener("click", () => {
+      $("authModal").classList.add("hidden");
+    });
+    $("authModal").addEventListener("click", (e) => {
+      if (e.target === $("authModal")) $("authModal").classList.add("hidden");
+    });
+
+    async function initFirebaseSync() {
+      try {
+        const [{ initializeApp }, authMod, dbMod] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
+          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+        ]);
+
+        const app = initializeApp(FIREBASE_CONFIG);
+        const auth = authMod.getAuth(app);
+        dbInstance = dbMod.getFirestore(app);
+        fsMod = dbMod;
+
+        authMod.onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          if (unsubSnap) {
+            unsubSnap();
+            unsubSnap = null;
+          }
+
+          if (user) {
+            $("authStatusLine").textContent = `ログイン中：${user.email || user.uid}`;
+            $("logoutSubmitBtn").classList.remove("hidden");
+            setSyncChip("同期中", "");
+
+            const colRef = dbMod.collection(dbInstance, "users", user.uid, "movies");
+            unsubSnap = dbMod.onSnapshot(
+              colRef,
+              (snap) => {
+                const cloudList = [];
+                snap.forEach((docSnap) => cloudList.push({ id: docSnap.id, ...docSnap.data() }));
+                items = cloudList;
+                saveLocalItems();
+                populateYearSelects();
+                renderTop();
+                if (currentView === "list") renderList();
+              },
+              (err) => {
+                console.error("監視エラー:", err);
+                setSyncChip("同期エラー", "err");
+              }
+            );
+          } else {
+            $("authStatusLine").textContent = "未ログイン（ローカル保存中）";
+            $("logoutSubmitBtn").classList.add("hidden");
+            setSyncChip("ローカル", "offline");
+          }
+        });
+
+        $("loginSubmitBtn").addEventListener("click", async () => {
+          $("authFeedback").textContent = "";
+          try {
+            await authMod.signInWithEmailAndPassword(auth, $("authEmail").value.trim(), $("authPass").value);
+            $("authModal").classList.add("hidden");
+          } catch (err) {
+            $("authFeedback").textContent = `ログイン失敗：${err.message}`;
+          }
+        });
+
+        $("signupSubmitBtn").addEventListener("click", async () => {
+          $("authFeedback").textContent = "";
+          try {
+            await authMod.createUserWithEmailAndPassword(auth, $("authEmail").value.trim(), $("authPass").value);
+            $("authModal").classList.add("hidden");
+          } catch (err) {
+            $("authFeedback").textContent = `登録失敗：${err.message}`;
+          }
+        });
+
+        $("logoutSubmitBtn").addEventListener("click", async () => {
+          await authMod.signOut(auth);
+        });
+      } catch (e) {
+        console.warn("Firebase初期化スキップ:", e);
+        setSyncChip("ローカル", "offline");
+      }
+    }
+
+    populateRatingSelect();
+    populateYearSelects();
+    renderTop();
+    initFirebaseSync();
+  </script>
+</body>
+</html>
