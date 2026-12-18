@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyImageTagger</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-50 min-h-screen pb-12">
+
+    <!-- ヘッダー -->
+    <header class="bg-white shadow-sm sticky top-0 z-20 px-4 py-3 flex justify-between items-center">
+        <h1 class="text-xl font-bold text-gray-800">📷 MyImageTagger</h1>
+        <button id="auth-btn" class="bg-blue-600 text-white px-4 py-2 rounded-lg text-sm font-medium shadow hover:bg-blue-700 transition">
+            Dropbox連携
+        </button>
+    </header>
+
+    <main class="max-w-5xl mx-auto px-4 mt-6">
+        
+        <!-- 上部フィルター・タグボタンエリア -->
+        <div id="filter-container" class="flex overflow-x-auto space-x-2 py-2 mb-6 scrollbar-hide">
+            <button class="filter-tag px-4 py-1.5 bg-blue-600 text-white rounded-full text-sm font-medium shrink-0 shadow-sm" data-tag="all">すべて</button>
+            <!-- タグボタンが動的にここに追加されます -->
+        </div>
+
+        <!-- コントロールバー（列数変更・追加ボタンなど） -->
+        <div class="flex justify-between items-center mb-4 bg-white p-3 rounded-xl shadow-sm">
+            <div class="flex items-center space-x-2">
+                <span class="text-sm text-gray-600">表示列:</span>
+                <select id="column-select" class="border rounded-md px-2 py-1 text-sm bg-gray-50 focus:outline-none">
+                    <option value="grid-cols-2">2列</option>
+                    <option value="grid-cols-3" selected>3列</option>
+                    <option value="grid-cols-4">4列</option>
+                </select>
+            </div>
+            <label class="bg-green-600 text-white px-4 py-2 rounded-lg text-sm font-medium shadow hover:bg-green-700 transition cursor-pointer">
+                ＋ 画像を追加
+                <input type="file" id="image-upload" accept="image/*" class="hidden">
+            </label>
+        </div>
+
+        <!-- 画像ギャラリーグリッド -->
+        <div id="gallery-grid" class="grid grid-cols-3 gap-3">
+            <!-- サンプル表示（Dropbox連携後に実際の画像に置き換わります） -->
+            <div class="relative bg-white rounded-xl shadow-sm overflow-hidden group aspect-square">
+                <img src="https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=500" class="w-full h-full object-cover">
+                <!-- 画像上のオーバーレイタグ -->
+                <div class="absolute top-2 left-2 flex flex-wrap gap-1">
+                    <span class="bg-black/60 text-white text-xs px-2 py-0.5 rounded-full backdrop-blur-sm">旅行</span>
+                    <span class="bg-black/60 text-white text-xs px-2 py-0.5 rounded-full backdrop-blur-sm">海</span>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <script>
+        // 列数変更の連動
+        const columnSelect = document.getElementById('column-select');
+        const galleryGrid = document.getElementById('gallery-grid');
+
+        columnSelect.addEventListener('change', (e) => {
+            galleryGrid.className = `grid ${e.target.value} gap-3 transition-all duration-300`;
+        });
+
+        // Dropbox連携ボタンの仮動作
+        document.getElementById('auth-btn').addEventListener('click', () => {
+            alert('ここに先ほど取得した「App Key」を組み込んでDropboxログイン認証を行います！');
+        });
+    </script>
+</body>
+</html>
