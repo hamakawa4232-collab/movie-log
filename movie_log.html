@@ -70,13 +70,18 @@
       position: sticky;
       top: 0;
       z-index: 20;
-      padding: calc(14px + var(--safe-top)) 18px 14px;
-      background: rgba(13, 14, 18, 0.88);
+      padding: calc(12px + var(--safe-top)) 16px 12px;
+      background: rgba(13, 14, 18, 0.9);
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border-subtle);
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .header-top {
+      display: flex;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
@@ -117,9 +122,9 @@
 
     .header-actions {
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       gap: 8px;
+      flex-shrink: 0;
     }
 
     .sync-pill {
@@ -149,6 +154,28 @@
 
     .sync-pill.err .sync-dot {
       background: var(--accent-red);
+    }
+
+    .add-icon-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      height: 34px;
+      padding: 0 12px;
+      border-radius: var(--radius-full);
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-amber));
+      color: #14110a;
+      font-size: 12px;
+      font-weight: 800;
+      box-shadow: 0 4px 14px rgba(245, 185, 66, 0.26);
+    }
+
+    .add-icon-btn.open {
+      background: var(--bg-card-hover);
+      color: var(--accent-gold);
+      border: 1px solid var(--accent-gold-border);
+      box-shadow: none;
     }
 
     .nav-tabs {
@@ -226,7 +253,7 @@
     .section-header-row {
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 12px;
@@ -269,6 +296,14 @@
       min-height: 64px;
       resize: vertical;
       grid-column: 1 / -1;
+    }
+
+    .form-actions {
+      grid-column: 1 / -1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
     }
 
     .btn-primary {
@@ -397,33 +432,41 @@
 </head>
 <body>
   <header class="app-header">
-    <div class="brand">
-      <div class="brand-icon">ML</div>
-      <div>
-        <h1 class="brand-title">Movie Log</h1>
-        <p class="brand-sub">TOPは当月リスト（上が最新）・0.0〜5.0（0.1刻み）</p>
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-icon">ML</div>
+        <div>
+          <h1 class="brand-title">Movie Log</h1>
+          <p class="brand-sub">TOP当月（上が最新）・0.0〜5.0（0.1刻み）</p>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="syncBadge" class="sync-pill" type="button" title="タップでアカウント設定を開閉">
+          <span class="sync-dot"></span>
+          <span id="syncLabel">ローカル保存中</span>
+        </button>
+        <button id="openAddBtn" class="add-icon-btn" type="button" aria-expanded="false" aria-controls="addPanelSection" title="映画を追加">
+          <span aria-hidden="true">＋</span>
+          <span>追加</span>
+        </button>
       </div>
     </div>
 
-    <div class="header-actions">
-      <button id="syncBadge" class="sync-pill" type="button" title="クリックでアカウント設定を開閉">
-        <span class="sync-dot"></span>
-        <span id="syncLabel">ローカル保存中</span>
-      </button>
-      <nav class="nav-tabs" aria-label="表示切り替え">
-        <button class="nav-btn active" data-tab="current_month" type="button">当月（TOP）</button>
-        <button class="nav-btn" data-tab="all" type="button">全期間</button>
-        <button class="nav-btn" data-tab="watching" type="button">視聴中</button>
-        <button class="nav-btn" data-tab="rated" type="button">評価済み</button>
-        <button class="nav-btn" data-tab="ranking" type="button">ランキング</button>
-      </nav>
-    </div>
+    <nav class="nav-tabs" aria-label="表示切り替え">
+      <button class="nav-btn active" data-tab="current_month" type="button">当月（TOP）</button>
+      <button class="nav-btn" data-tab="all" type="button">全期間</button>
+      <button class="nav-btn" data-tab="watching" type="button">視聴中</button>
+      <button class="nav-btn" data-tab="rated" type="button">評価済み</button>
+      <button class="nav-btn" data-tab="ranking" type="button">ランキング</button>
+    </nav>
   </header>
 
   <main class="main-content">
-    <section id="authSection" class="section-card">
+    <section id="authSection" class="section-card hidden">
       <div class="section-header-row">
         <h2 class="section-title">クラウド同期アカウント（cinema-b0801）</h2>
+        <button id="closeAuthBtn" class="btn-secondary" type="button">閉じる</button>
       </div>
       <p id="authStateText" class="helper-text">未ログイン（端末内ローカル保存で動作中）</p>
       <div class="auth-row">
@@ -436,10 +479,10 @@
       <p id="authMsg" class="helper-text"></p>
     </section>
 
-    <section class="section-card">
+    <section id="addPanelSection" class="section-card hidden">
       <div class="section-header-row">
         <h2 class="section-title">映画を追加</h2>
-        <p class="section-caption">当月の日付で追加するとTOPに表示されます</p>
+        <button id="closeAddBtn" class="btn-secondary" type="button">閉じる</button>
       </div>
       <form id="movieForm" class="form-grid">
         <input id="titleInput" class="field-input" type="text" placeholder="映画タイトル *" required>
@@ -458,8 +501,9 @@
         >
         <input id="dateInput" class="field-input" type="date">
         <textarea id="memoInput" class="field-textarea" placeholder="感想・視聴メモ・配信/DVD情報など"></textarea>
-        <div style="grid-column: 1 / -1;">
+        <div class="form-actions">
           <button class="btn-primary" type="submit">追加する</button>
+          <button id="cancelAddBtn" class="btn-secondary" type="button">キャンセル</button>
         </div>
       </form>
     </section>
@@ -489,7 +533,407 @@
       measurementId: "G-VQ5QPW0JQ4"
     };
 
-    let movies
+    let movies = loadLocal();
+    let currentTab = "current_month";
+    let currentUser = null;
+    let firebaseDb = null;
+    let firestoreMod = null;
+    let unsubscribeSnapshot = null;
+
+    const $ = (id) => document.getElementById(id);
+
+    function setAddPanelOpen(isOpen) {
+      $("addPanelSection").classList.toggle("hidden", !isOpen);
+      $("openAddBtn").classList.toggle("open", isOpen);
+      $("openAddBtn").setAttribute("aria-expanded", String(isOpen));
+      if (isOpen) {
+        if (!$("dateInput").value) {
+          $("dateInput").value = new Date().toISOString().slice(0, 10);
+        }
+        $("titleInput").focus();
+      }
+    }
+
+    function getCurrentYearMonth() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, "0");
+      return `${y}-${m}`;
+    }
+
+    function isCurrentMonth(dateStr) {
+      if (!dateStr) return false;
+      return String(dateStr).slice(0, 7) === getCurrentYearMonth();
+    }
+
+    function sortLatestFirst(list) {
+      return [...list].sort((a, b) => {
+        const dateA = String(a.date || "");
+        const dateB = String(b.date || "");
+        if (dateA !== dateB) return dateB.localeCompare(dateA);
+        return (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0);
+      });
+    }
+
+    function normalizeScore(raw) {
+      if (raw === null || raw === undefined || raw === "") return null;
+      const num = Number(raw);
+      if (Number.isNaN(num)) return null;
+      const clamped = Math.min(5, Math.max(0, num));
+      return Math.round(clamped * 10) / 10;
+    }
+
+    function formatScore(raw) {
+      const score = normalizeScore(raw);
+      if (score === null) return "未評価";
+      return `★${score.toFixed(1)}`;
+    }
+
+    function loadLocal() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLocal() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(movies));
+      } catch (e) {
+        console.warn("ローカル保存エラー:", e);
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function setSyncStatus(label, state = "") {
+      const badge = $("syncBadge");
+      $("syncLabel").textContent = label;
+      badge.className = `sync-pill ${state}`.trim();
+    }
+
+    function getScopedMovies() {
+      if (currentTab === "current_month") {
+        return movies.filter((m) => isCurrentMonth(m.date));
+      }
+      return movies;
+    }
+
+    function renderStats() {
+      const scoped = getScopedMovies();
+      const total = scoped.length;
+      const watching = scoped.filter((m) => m.status === "watching").length;
+      const ratedMovies = scoped.filter((m) => m.status === "rated");
+      const scored = ratedMovies
+        .map((m) => normalizeScore(m.score))
+        .filter((s) => s !== null);
+
+      const avg = scored.length
+        ? (scored.reduce((sum, s) => sum + s, 0) / scored.length).toFixed(1)
+        : "—";
+
+      const labelPrefix = currentTab === "current_month" ? "当月" : "対象";
+
+      $("statsSection").innerHTML = `
+        <div class="summary-card">
+          <div class="summary-label">${labelPrefix}登録数</div>
+          <div class="summary-value">${total}</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">${labelPrefix}視聴中</div>
+          <div class="summary-value blue">${watching}</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">${labelPrefix}評価済み</div>
+          <div class="summary-value">${ratedMovies.length}</div>
+        </div>
+        <div class="summary-card">
+          <div class="summary-label">${labelPrefix}平均評価</div>
+          <div class="summary-value gold">${avg}</div>
+        </div>
+      `;
+    }
+
+    function renderList() {
+      const listSection = $("listSection");
+      const rankingSection = $("rankingSection");
+      const ym = getCurrentYearMonth();
+
+      if (currentTab === "ranking") {
+        $("listHeading").textContent = "評価ランキング";
+        $("listSubtext").textContent = "高評価順（0.0〜5.0）";
+        listSection.classList.add("hidden");
+        rankingSection.classList.remove("hidden");
+        renderRanking(rankingSection);
+        return;
+      }
+
+      rankingSection.classList.add("hidden");
+      listSection.classList.remove("hidden");
+
+      let filtered = [];
+      if (currentTab === "current_month") {
+        $("listHeading").textContent = `当月リスト（${ym}）`;
+        $("listSubtext").textContent = "上が最新記録";
+        filtered = sortLatestFirst(movies.filter((m) => isCurrentMonth(m.date)));
+      } else if (currentTab === "watching") {
+        $("listHeading").textContent = "視聴中リスト";
+        $("listSubtext").textContent = "上が最新記録";
+        filtered = sortLatestFirst(movies.filter((m) => m.status === "watching"));
+      } else if (currentTab === "rated") {
+        $("listHeading").textContent = "評価済みリスト";
+        $("listSubtext").textContent = "上が最新記録";
+        filtered = sortLatestFirst(movies.filter((m) => m.status === "rated"));
+      } else {
+        $("listHeading").textContent = "全期間リスト";
+        $("listSubtext").textContent = "上が最新記録";
+        filtered = sortLatestFirst(movies);
+      }
+
+      if (!filtered.length) {
+        const emptyMsg = currentTab === "current_month"
+          ? `当月（${ym}）の映画記録はまだありません。右上の「＋ 追加」から登録してみてください。`
+          : "表示できる映画記録がまだありません。右上の「＋ 追加」から登録してみてください。";
+        listSection.innerHTML = `<div class="section-card"><p class="helper-text">${escapeHtml(emptyMsg)}</p></div>`;
+        return;
+      }
+
+      listSection.innerHTML = filtered
+        .map((m) => {
+          const isRated = m.status === "rated";
+          return `
+            <article class="movie-card ${isRated ? "" : "is-watching"}" data-id="${escapeHtml(m.id)}">
+              <div class="movie-top">
+                <h3 class="movie-title">${escapeHtml(m.title)}</h3>
+                <div class="badges">
+                  <span class="badge ${isRated ? "rated" : "watching"}">${isRated ? "評価済み" : "視聴中"}</span>
+                  <span class="badge">${escapeHtml(formatScore(m.score))}</span>
+                  ${m.date ? `<span class="badge">${escapeHtml(m.date)}</span>` : ""}
+                </div>
+              </div>
+              ${m.memo ? `<p class="movie-memo">${escapeHtml(m.memo)}</p>` : ""}
+              <div class="movie-actions">
+                <button class="btn-secondary toggle-status" type="button">${isRated ? "視聴中に戻す" : "評価済みにする"}</button>
+                <button class="btn-secondary delete-movie" type="button">削除</button>
+              </div>
+            </article>
+          `;
+        })
+        .join("");
+    }
+
+    function renderRanking(container) {
+      const ranked = movies
+        .map((m) => ({ ...m, _score: normalizeScore(m.score) }))
+        .filter((m) => m._score !== null)
+        .sort((a, b) => b._score - a._score || String(b.date || "").localeCompare(String(a.date || "")));
+
+      if (!ranked.length) {
+        container.innerHTML = `<h2 class="section-title">評価ランキング</h2><p class="helper-text">評価スコア（0.0〜5.0）が付いた作品がまだありません。</p>`;
+        return;
+      }
+
+      container.innerHTML = `
+        <h2 class="section-title">評価ランキング（高評価順）</h2>
+        <div class="movie-list">
+          ${ranked
+            .map(
+              (m, index) => `
+            <div class="movie-card">
+              <div class="movie-top">
+                <h3 class="movie-title">${index + 1}位. ${escapeHtml(m.title)}</h3>
+                <span class="badge rated">★${m._score.toFixed(1)}</span>
+              </div>
+              ${m.memo ? `<p class="movie-memo">${escapeHtml(m.memo)}</p>` : ""}
+            </div>
+          `
+            )
+            .join("")}
+        </div>
+      `;
+    }
+
+    function renderAll() {
+      renderStats();
+      renderList();
+    }
+
+    async function persistChange(action, item) {
+      saveLocal();
+      renderAll();
+
+      if (currentUser && firebaseDb && firestoreMod) {
+        const { doc, setDoc, deleteDoc } = firestoreMod;
+        const ref = doc(firebaseDb, "users", currentUser.uid, "movies", item.id);
+        try {
+          if (action === "delete") {
+            await deleteDoc(ref);
+          } else {
+            await setDoc(ref, item, { merge: true });
+          }
+          setSyncStatus("クラウド同期中", "synced");
+        } catch (err) {
+          console.error("Firestore保存エラー:", err);
+          setSyncStatus("同期エラー", "err");
+        }
+      }
+    }
+
+    $("dateInput").value = new Date().toISOString().slice(0, 10);
+
+    $("openAddBtn").addEventListener("click", () => {
+      const currentlyHidden = $("addPanelSection").classList.contains("hidden");
+      setAddPanelOpen(currentlyHidden);
+    });
+
+    $("closeAddBtn").addEventListener("click", () => setAddPanelOpen(false));
+    $("cancelAddBtn").addEventListener("click", () => setAddPanelOpen(false));
+
+    $("movieForm").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const title = $("titleInput").value.trim();
+      if (!title) return;
+
+      const parsedScore = normalizeScore($("scoreInput").value);
+      const item = {
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
+        title,
+        status: $("statusInput").value,
+        score: parsedScore,
+        date: $("dateInput").value || new Date().toISOString().slice(0, 10),
+        memo: $("memoInput").value.trim(),
+        updatedAt: Date.now()
+      };
+
+      movies = sortLatestFirst([item, ...movies]);
+      $("titleInput").value = "";
+      $("scoreInput").value = "";
+      $("memoInput").value = "";
+      setAddPanelOpen(false);
+      await persistChange("upsert", item);
+    });
+
+    $("listSection").addEventListener("click", async (e) => {
+      const card = e.target.closest(".movie-card");
+      if (!card) return;
+      const item = movies.find((m) => m.id === card.dataset.id);
+      if (!item) return;
+
+      if (e.target.classList.contains("toggle-status")) {
+        item.status = item.status === "rated" ? "watching" : "rated";
+        item.updatedAt = Date.now();
+        await persistChange("upsert", item);
+      } else if (e.target.classList.contains("delete-movie")) {
+        movies = movies.filter((m) => m.id !== item.id);
+        await persistChange("delete", item);
+      }
+    });
+
+    document.querySelectorAll(".nav-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        currentTab = btn.dataset.tab;
+        renderAll();
+      });
+    });
+
+    $("syncBadge").addEventListener("click", () => {
+      $("authSection").classList.toggle("hidden");
+    });
+
+    $("closeAuthBtn").addEventListener("click", () => {
+      $("authSection").classList.add("hidden");
+    });
+
+    async function initFirebase() {
+      try {
+        const [{ initializeApp }, authMod, dbMod] = await Promise.all([
+          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js"),
+          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js"),
+          import("https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js")
+        ]);
+
+        const app = initializeApp(FIREBASE_CONFIG);
+        const auth = authMod.getAuth(app);
+        firebaseDb = dbMod.getFirestore(app);
+        firestoreMod = dbMod;
+
+        authMod.onAuthStateChanged(auth, (user) => {
+          currentUser = user;
+          if (unsubscribeSnapshot) {
+            unsubscribeSnapshot();
+            unsubscribeSnapshot = null;
+          }
+
+          if (user) {
+            $("authStateText").textContent = `ログイン中: ${user.email || user.uid}`;
+            $("loginBtn").classList.add("hidden");
+            $("signupBtn").classList.add("hidden");
+            $("logoutBtn").classList.remove("hidden");
+            setSyncStatus("クラウド同期中", "synced");
+
+            const colRef = dbMod.collection(firebaseDb, "users", user.uid, "movies");
+            unsubscribeSnapshot = dbMod.onSnapshot(
+              colRef,
+              (snap) => {
+                const list = [];
+                snap.forEach((docSnap) => list.push({ id: docSnap.id, ...docSnap.data() }));
+                movies = sortLatestFirst(list);
+                saveLocal();
+                renderAll();
+              },
+              (err) => {
+                console.error("Firestore監視エラー:", err);
+                setSyncStatus("同期エラー", "err");
+              }
+            );
+          } else {
+            $("authStateText").textContent = "未ログイン（端末内ローカル保存で動作中）";
+            $("loginBtn").classList.remove("hidden");
+            $("signupBtn").classList.remove("hidden");
+            $("logoutBtn").classList.add("hidden");
+            setSyncStatus("ローカル保存中", "");
+          }
+        });
+
+        $("loginBtn").addEventListener("click", async () => {
+          $("authMsg").textContent = "";
+          try {
+            await authMod.signInWithEmailAndPassword(auth, $("emailInput").value.trim(), $("passwordInput").value);
+          } catch (err) {
+            $("authMsg").textContent = `ログイン失敗: ${err.message}`;
+          }
+        });
+
+        $("signupBtn").addEventListener("click", async () => {
+          $("authMsg").textContent = "";
+          try {
+            await authMod.createUserWithEmailAndPassword(auth, $("emailInput").value.trim(), $("passwordInput").value);
+          } catch (err) {
+            $("authMsg").textContent = `登録失敗: ${err.message}`;
+          }
+        });
+
+        $("logoutBtn").addEventListener("click", async () => {
+          await authMod.signOut(auth);
+        });
+      } catch (err) {
+        console.warn("Firebase初期化エラー:", err);
+        setSyncStatus("ローカル保存中", "");
+      }
+    }
+
+    renderAll();
     initFirebase();
   </script>
 </body>
