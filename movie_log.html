@@ -386,7 +386,7 @@
       <div class="brand-icon">ML</div>
       <div>
         <h1 class="brand-title">Movie Log</h1>
-        <p class="brand-sub">映画評価・視聴記録</p>
+        <p class="brand-sub">映画評価・視聴記録（0.0〜5.0 / 0.1刻み）</p>
       </div>
     </div>
 
@@ -426,14 +426,15 @@
           <option value="watching">視聴中</option>
           <option value="rated">評価済み</option>
         </select>
-        <select id="scoreInput" class="field-select">
-          <option value="">評価スコア（未評価）</option>
-          <option value="5">★5（最高）</option>
-          <option value="4">★4（良い）</option>
-          <option value="3">★3（普通）</option>
-          <option value="2">★2（微妙）</option>
-          <option value="1">★1（低い）</option>
-        </select>
+        <input
+          id="scoreInput"
+          class="field-input"
+          type="number"
+          min="0"
+          max="5"
+          step="0.1"
+          placeholder="評価 0.0〜5.0（未評価は空欄）"
+        >
         <input id="dateInput" class="field-input" type="date">
         <textarea id="memoInput" class="field-textarea" placeholder="感想・視聴メモ・配信/DVD情報など"></textarea>
         <div style="grid-column: 1 / -1;">
@@ -467,6 +468,20 @@
     let unsubscribeSnapshot = null;
 
     const $ = (id) => document.getElementById(id);
+
+    function normalizeScore(raw) {
+      if (raw === null || raw === undefined || raw === "") return null;
+      const num = Number(raw);
+      if (Number.isNaN(num)) return null;
+      const clamped = Math.min(5, Math.max(0, num));
+      return Math.round(clamped * 10) / 10;
+    }
+
+    function formatScore(raw) {
+      const score = normalizeScore(raw);
+      if (score === null) return "未評価";
+      return `★${score.toFixed(1)}`;
+    }
 
     function loadLocal() {
       try {
@@ -504,9 +519,12 @@
       const total = movies.length;
       const watching = movies.filter((m) => m.status === "watching").length;
       const ratedMovies = movies.filter((m) => m.status === "rated");
-      const scored = ratedMovies.filter((m) => Number(m.score) > 0);
+      const scored = ratedMovies
+        .map((m) => normalizeScore(m.score))
+        .filter((s) => s !== null);
+
       const avg = scored.length
-        ? (scored.reduce((sum, m) => sum + Number(m.score), 0) / scored.length).toFixed(1)
+        ? (scored.reduce((sum, s) => sum + s, 0) / scored.length).toFixed(1)
         : "—";
 
       $("statsSection").innerHTML = `
@@ -563,7 +581,7 @@
                 <h3 class="movie-title">${escapeHtml(m.title)}</h3>
                 <div class="badges">
                   <span class="badge ${isRated ? "rated" : "watching"}">${isRated ? "評価済み" : "視聴中"}</span>
-                  <span class="badge">${m.score ? `★${escapeHtml(m.score)}` : "未評価"}</span>
+                  <span class="badge">${escapeHtml(formatScore(m.score))}</span>
                   ${m.date ? `<span class="badge">${escapeHtml(m.date)}</span>` : ""}
                 </div>
               </div>
@@ -580,11 +598,12 @@
 
     function renderRanking(container) {
       const ranked = movies
-        .filter((m) => Number(m.score) > 0)
-        .sort((a, b) => Number(b.score) - Number(a.score) || String(b.date || "").localeCompare(String(a.date || "")));
+        .map((m) => ({ ...m, _score: normalizeScore(m.score) }))
+        .filter((m) => m._score !== null)
+        .sort((a, b) => b._score - a._score || String(b.date || "").localeCompare(String(a.date || "")));
 
       if (!ranked.length) {
-        container.innerHTML = `<h2 class="section-title">評価ランキング</h2><p class="helper-text">評価スコア（★1〜★5）が付いた作品がまだありません。</p>`;
+        container.innerHTML = `<h2 class="section-title">評価ランキング</h2><p class="helper-text">評価スコア（0.0〜5.0）が付いた作品がまだありません。</p>`;
         return;
       }
 
@@ -597,7 +616,7 @@
             <div class="movie-card">
               <div class="movie-top">
                 <h3 class="movie-title">${index + 1}位. ${escapeHtml(m.title)}</h3>
-                <span class="badge rated">★${escapeHtml(m.score)}</span>
+                <span class="badge rated">★${m._score.toFixed(1)}</span>
               </div>
               ${m.memo ? `<p class="movie-memo">${escapeHtml(m.memo)}</p>` : ""}
             </div>
@@ -639,11 +658,12 @@
       const title = $("titleInput").value.trim();
       if (!title) return;
 
+      const parsedScore = normalizeScore($("scoreInput").value);
       const item = {
         id: `${Date.now()}_${Math.random().toString(36).slice(2, 8)}`,
         title,
         status: $("statusInput").value,
-        score: $("scoreInput").value ? Number($("scoreInput").value) : null,
+        score: parsedScore,
         date: $("dateInput").value || new Date().toISOString().slice(0, 10),
         memo: $("memoInput").value.trim(),
         updatedAt: Date.now()
