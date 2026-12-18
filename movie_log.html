@@ -2,7 +2,7 @@
 <html lang="ja">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
@@ -41,12 +41,15 @@
       -webkit-tap-highlight-color: transparent;
       user-select: none;
       -webkit-user-select: none;
+      touch-action: manipulation;
     }
 
     input, select, textarea {
       user-select: text;
       -webkit-user-select: text;
       font-family: inherit;
+      font-size: 16px;
+      touch-action: manipulation;
     }
 
     html, body {
@@ -60,6 +63,7 @@
       font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", Meiryo, sans-serif;
       line-height: 1.45;
       overflow-x: hidden;
+      touch-action: pan-y;
     }
 
     button {
@@ -68,6 +72,7 @@
       background: none;
       border: none;
       cursor: pointer;
+      touch-action: manipulation;
     }
 
     .app-header {
@@ -170,7 +175,6 @@
       padding: 12px 12px calc(76px + var(--safe-bottom));
     }
 
-    /* TOP 4列グリッド構成 */
     .top-grid-4 {
       display: grid;
       grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -258,7 +262,7 @@
     .year-banner-select option {
       background: var(--bg-brown-dark);
       color: var(--text-white);
-      font-size: 15px;
+      font-size: 16px;
     }
 
     .month-num {
@@ -330,7 +334,6 @@
       font-size: 14px;
     }
 
-    /* リスト画面（スケッチ準拠） */
     .list-top-filter {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -359,7 +362,7 @@
       background: transparent;
       border: none;
       color: var(--text-white);
-      font-size: 13px;
+      font-size: 16px;
       font-weight: 800;
       outline: none;
     }
@@ -473,7 +476,6 @@
       font-size: 13px;
     }
 
-    /* モーダル（追加・編集・削除・アカウント） */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -484,6 +486,7 @@
       align-items: center;
       justify-content: center;
       padding: 14px;
+      touch-action: none;
     }
 
     .modal-panel {
@@ -496,6 +499,7 @@
       border-radius: var(--radius-lg);
       padding: 16px;
       box-shadow: 0 18px 40px rgba(0, 0, 0, 0.65);
+      touch-action: pan-y;
     }
 
     .modal-head {
@@ -543,7 +547,7 @@
       background: var(--bg-input);
       border: 1px solid var(--brown-line);
       color: var(--text-white);
-      font-size: 14px;
+      font-size: 16px;
       outline: none;
     }
 
@@ -623,9 +627,7 @@
   </header>
 
   <main class="main-wrap">
-    <!-- TOP画面（正方形バナー 横4×5段構成） -->
     <section id="topSection">
-      <!-- 1段目：対象年度の年間本数 / 年度選択（2マス分） / ＋アイコン -->
       <div class="top-grid-4">
         <button id="topScopeCountBtn" class="square-banner selected" type="button" title="タップで対象年度のALLリストを表示">
           <div id="topScopeCount" class="top-count-num">0</div>
@@ -642,10 +644,8 @@
         </button>
       </div>
 
-      <!-- 2〜4段目：1月〜12月 正方形バナー（4列×3段） -->
       <div id="monthGrid" class="top-grid-4" style="margin-top: 8px;"></div>
 
-      <!-- 5段目：上半期 / 下半期 / ALL / 高評価順 -->
       <div class="sub-strip-4">
         <button class="sub-pill-btn" data-period="first_half" type="button">上半期</button>
         <button class="sub-pill-btn" data-period="second_half" type="button">下半期</button>
@@ -659,7 +659,6 @@
       </div>
     </section>
 
-    <!-- リスト画面 -->
     <section id="listSection" class="hidden">
       <div class="list-top-filter">
         <div class="filter-box">
@@ -706,7 +705,6 @@
     </section>
   </main>
 
-  <!-- 視聴履歴 追加・編集モーダル -->
   <div id="entryModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="entryModalTitle">
     <div class="modal-panel">
       <div class="modal-head">
@@ -744,7 +742,6 @@
     </div>
   </div>
 
-  <!-- アカウント同期モーダル -->
   <div id="authModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="authModalTitle">
     <div class="modal-panel">
       <div class="modal-head">
@@ -793,10 +790,10 @@
     const currentMonth = now.getMonth() + 1;
 
     let items = loadLocalItems();
-    let currentView = "top"; // "top" | "list"
+    let currentView = "top";
     let selectedYear = currentYear;
-    let selectedMonthScope = String(currentMonth); // "1".."12" | "first_half" | "second_half" | "ALL"
-    let listOrder = "date"; // "date" | "score"
+    let selectedMonthScope = String(currentMonth);
+    let listOrder = "date";
     let editingId = null;
 
     let currentUser = null;
@@ -805,7 +802,49 @@
     let unsubSnap = null;
     let longPressTimer = null;
 
-    // プルダウン評価選択肢：最上段「視聴中」＋ 5.0〜0.1（0.1刻み）
+    // ズーム・フォーカス残りをリセット
+    function resetZoomAndFocus() {
+      if (document.activeElement && typeof document.activeElement.blur === "function") {
+        document.activeElement.blur();
+      }
+      window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+      if (window.visualViewport && window.visualViewport.scale !== 1) {
+        document.body.style.transform = "scale(1)";
+        document.body.style.transformOrigin = "0 0";
+        requestAnimationFrame(() => {
+          document.body.style.transform = "";
+        });
+      }
+    }
+
+    // 2本指ピンチズームやダブルタップズームを防止
+    document.addEventListener(
+      "touchmove",
+      (e) => {
+        if (e.touches && e.touches.length > 1) {
+          e.preventDefault();
+        }
+      },
+      { passive: false }
+    );
+
+    let lastTouchEnd = 0;
+    document.addEventListener(
+      "touchend",
+      (e) => {
+        const nowTs = Date.now();
+        if (nowTs - lastTouchEnd <= 300) {
+          e.preventDefault();
+        }
+        lastTouchEnd = nowTs;
+      },
+      { passive: false }
+    );
+
+    ["gesturestart", "gesturechange", "gestureend"].forEach((evName) => {
+      document.addEventListener(evName, (e) => e.preventDefault(), { passive: false });
+    });
+
     function populateRatingSelect() {
       const sel = $("formRating");
       sel.innerHTML = "";
@@ -867,7 +906,6 @@
       return String(dateStr);
     }
 
-    // 「視聴中」は無得点・視聴本数に含めない
     function isCountedWatched(item) {
       if (!item) return false;
       if (item.status === "watching" || item.score === null || item.score === undefined || item.score === "") {
@@ -929,14 +967,12 @@
     function renderTop() {
       const yVal = selectedYear === "ALL" ? currentYear : Number(selectedYear);
 
-      // 1段目左：常に対象年度の年間総本数（視聴中は含めない）
       const yearAllWatched = items.filter(
         (it) => parseYear(it.date) === yVal && isCountedWatched(it)
       );
       $("topScopeCount").textContent = String(yearAllWatched.length);
       $("topScopeLabel").textContent = "年間本数";
 
-      // 2〜4段目：1月〜12月 正方形バナー
       const monthGrid = $("monthGrid");
       const monthHtml = [];
       for (let m = 1; m <= 12; m++) {
@@ -957,13 +993,11 @@
       }
       monthGrid.innerHTML = monthHtml.join("");
 
-      // 5段目サブボタンのアクティブ状態
       document.querySelectorAll(".sub-pill-btn[data-period]").forEach((btn) => {
         btn.classList.toggle("active", btn.dataset.period === selectedMonthScope);
       });
       $("rankingToggleBtn").classList.toggle("active", listOrder === "score" && currentView === "top");
 
-      // 平均評価（視聴中を除く）
       const scopedAll = items.filter((it) => matchesYearAndScope(it, yVal, selectedMonthScope));
       const scopedWatched = scopedAll.filter(isCountedWatched);
       const scoredList = scopedWatched
@@ -1052,6 +1086,7 @@
       } else {
         renderTop();
       }
+      resetZoomAndFocus();
     }
 
     function openAddModal() {
@@ -1070,7 +1105,6 @@
       $("formMemo").value = "";
       $("deleteEntryBtn").classList.add("hidden");
       $("entryModal").classList.remove("hidden");
-      $("formTitle").focus();
     }
 
     function openEditModal(itemId) {
@@ -1090,6 +1124,7 @@
     function closeEntryModal() {
       $("entryModal").classList.add("hidden");
       editingId = null;
+      resetZoomAndFocus();
     }
 
     async function persistItem(action, record) {
@@ -1122,7 +1157,6 @@
       $("syncChip").className = `sync-chip ${mode || ""}`.trim();
     }
 
-    // イベント登録
     $("goTopBtn").addEventListener("click", () => switchView("top"));
     $("goListBtn").addEventListener("click", () => switchView("list"));
 
@@ -1130,9 +1164,9 @@
       selectedYear = Number(e.target.value);
       $("listYearSelect").value = String(selectedYear);
       renderTop();
+      resetZoomAndFocus();
     });
 
-    // 左上バナー：対象年度のALLリストを開く
     $("topScopeCountBtn").addEventListener("click", () => {
       selectedMonthScope = "ALL";
       listOrder = "date";
@@ -1168,19 +1202,21 @@
         $("topYearSelect").value = String(selectedYear);
       }
       renderList();
+      resetZoomAndFocus();
     });
 
     $("listMonthSelect").addEventListener("change", (e) => {
       selectedMonthScope = e.target.value;
       renderList();
+      resetZoomAndFocus();
     });
 
     $("listOrderSelect").addEventListener("change", (e) => {
       listOrder = e.target.value;
       renderList();
+      resetZoomAndFocus();
     });
 
-    // リストの長押しで編集・消去
     const listContainer = $("entryListContainer");
 
     function startLongPress(card) {
@@ -1224,7 +1260,7 @@
       openEditModal(card.dataset.id);
     });
 
-    // 追加・編集フォーム送信
+    // 登録後はTOPに戻り、ズームやフォーカスをリセット
     $("entryForm").addEventListener("submit", async (e) => {
       e.preventDefault();
       const title = $("formTitle").value.trim();
@@ -1257,8 +1293,10 @@
         };
         items.unshift(newRecord);
         closeEntryModal();
+        switchView("top");
         await persistItem("upsert", newRecord);
       }
+      resetZoomAndFocus();
     });
 
     $("deleteEntryBtn").addEventListener("click", async () => {
@@ -1268,6 +1306,7 @@
       items = items.filter((it) => it.id !== editingId);
       closeEntryModal();
       await persistItem("delete", target);
+      resetZoomAndFocus();
     });
 
     $("closeEntryModal").addEventListener("click", closeEntryModal);
@@ -1276,15 +1315,18 @@
       if (e.target === $("entryModal")) closeEntryModal();
     });
 
-    // アカウント同期モーダル
     $("syncChip").addEventListener("click", () => {
       $("authModal").classList.remove("hidden");
     });
     $("closeAuthModal").addEventListener("click", () => {
       $("authModal").classList.add("hidden");
+      resetZoomAndFocus();
     });
     $("authModal").addEventListener("click", (e) => {
-      if (e.target === $("authModal")) $("authModal").classList.add("hidden");
+      if (e.target === $("authModal")) {
+        $("authModal").classList.add("hidden");
+        resetZoomAndFocus();
+      }
     });
 
     async function initFirebaseSync() {
@@ -1341,6 +1383,7 @@
           try {
             await authMod.signInWithEmailAndPassword(auth, $("authEmail").value.trim(), $("authPass").value);
             $("authModal").classList.add("hidden");
+            resetZoomAndFocus();
           } catch (err) {
             $("authFeedback").textContent = `ログイン失敗：${err.message}`;
           }
@@ -1351,6 +1394,7 @@
           try {
             await authMod.createUserWithEmailAndPassword(auth, $("authEmail").value.trim(), $("authPass").value);
             $("authModal").classList.add("hidden");
+            resetZoomAndFocus();
           } catch (err) {
             $("authFeedback").textContent = `登録失敗：${err.message}`;
           }
